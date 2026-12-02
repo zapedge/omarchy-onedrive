@@ -4,8 +4,8 @@ import Quickshell.Io
 import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
-import "gdrive" as G
-import "gdrive/Model.js" as Model
+import "onedrive" as G
+import "onedrive/Model.js" as Model
 
 // Isolated dev harness. Runs in its own Quickshell instance (see dev/run.sh),
 // never inside the live Omarchy shell, so testing and screenshots do not

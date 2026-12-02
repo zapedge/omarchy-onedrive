@@ -10,11 +10,11 @@ const M = {}
 vm.runInNewContext(src + "\nthis.parseStatus = parseStatus; this.parseQuota = parseQuota; this.barText = barText; this.stateIcon = stateIcon; this.isUrgent = isUrgent; this.percent = percent; this.formatBytes = formatBytes; this.shortenHome = shortenHome; this.shellQuote = shellQuote; this.neutralizeMarkup = neutralizeMarkup; this.emptyStatus = emptyStatus", M)
 
 test("parseStatus accepts the CLI JSON and normalises numbers", () => {
-  const st = M.parseStatus('{"state":"mounted","mounted":true,"cacheBytes":"92436","cacheMaxBytes":16106127360,"pendingUploads":"2","mountpoint":"/home/x/GoogleDrive"}')
+  const st = M.parseStatus('{"state":"mounted","mounted":true,"cacheBytes":"92436","cacheMaxBytes":16106127360,"pendingUploads":"2","mountpoint":"/home/x/OneDrive"}')
   assert.equal(st.state, "mounted")
   assert.equal(st.cacheBytes, 92436)
   assert.equal(st.pendingUploads, 2)
-  assert.equal(st.mountpoint, "/home/x/GoogleDrive")
+  assert.equal(st.mountpoint, "/home/x/OneDrive")
 })
 
 test("parseStatus rejects garbage and unknown states", () => {
@@ -58,7 +58,7 @@ test("formatBytes", () => {
 })
 
 test("shortenHome", () => {
-  assert.equal(M.shortenHome("/home/me/GoogleDrive", "/home/me"), "~/GoogleDrive")
+  assert.equal(M.shortenHome("/home/me/OneDrive", "/home/me"), "~/OneDrive")
   assert.equal(M.shortenHome("/home/me", "/home/me"), "~")
   assert.equal(M.shortenHome("/home/meow/x", "/home/me"), "/home/meow/x")
 })
@@ -95,7 +95,7 @@ test("every widget string the QML asks for exists in i18n/en.json", () => {
 
 test("every CLI message key the shell scripts use exists in i18n/cli/en.json", () => {
   const en = new Set(keysOf("i18n/cli/en.json"))
-  const src = ["bin/omarchy-gdrive", "lib/common.sh", "lib/gdrive.sh"].map(read).join("\n")
+  const src = ["bin/omarchy-onedrive", "lib/common.sh", "lib/onedrive.sh"].map(read).join("\n")
   const used = [...src.matchAll(/\$\(t "?([a-zA-Z]+\.[a-zA-Z.]+)"?[ )]/g)].map(m => m[1])
   assert.ok(used.length > 50)
   for (const k of used) assert.ok(en.has(k), k)

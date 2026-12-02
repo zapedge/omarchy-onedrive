@@ -1,6 +1,6 @@
 .pragma library
 
-// Pure helpers for the gusthx.gdrive bar widget. No Qt types in here so the
+// Pure helpers for the zapedge.onedrive bar widget. No Qt types in here so the
 // file can be unit-tested with plain node (see Model.test.js).
 
 var STATES = ["mounted", "starting", "stopped", "error", "unconfigured", "unknown"]
@@ -26,7 +26,7 @@ function emptyStatus() {
   }
 }
 
-// Output of `omarchy-gdrive status --json` → status object, or null when unusable.
+// Output of `omarchy-onedrive status --json` → status object, or null when unusable.
 function parseStatus(text) {
   if (!text) return null
   var obj
@@ -41,7 +41,7 @@ function parseStatus(text) {
   return st
 }
 
-// Output of `omarchy-gdrive quota --json` → {total, used, free} in bytes, or null.
+// Output of `omarchy-onedrive quota --json` → {total, used, free} in bytes, or null.
 function parseQuota(text) {
   if (!text) return null
   var obj
@@ -57,15 +57,15 @@ function toNumber(v) {
   return isFinite(n) ? n : 0
 }
 
-// Nerd-font glyphs: md-google-drive, md-sync, md-cloud-off-outline, md-alert.
+// Nerd-font glyphs: md-microsoft-onedrive, md-sync, md-cloud-off-outline, md-alert.
 function stateIcon(state) {
   switch (state) {
-    case "mounted": return "󰊶"      // md-google-drive
+    case "mounted": return "󰏊"      // md-microsoft-onedrive
     case "starting": return "󰓦"     // md-sync
     case "stopped": return "󰅤"      // md-cloud-off-outline
     case "error": return "󰀦"        // md-alert
     case "unconfigured": return "󰅤" // md-cloud-off-outline
-    default: return "󰊶"
+    default: return "󰏊"
   }
 }
 
@@ -104,7 +104,7 @@ function formatBytes(bytes, decimals, fmtNum) {
   return num + " " + units[i]
 }
 
-// "/home/me/GoogleDrive" → "~/GoogleDrive"
+// "/home/me/OneDrive" → "~/OneDrive"
 function shortenHome(path, home) {
   path = String(path || ""); home = String(home || "")
   if (home && (path === home || path.indexOf(home + "/") === 0)) return "~" + path.slice(home.length)

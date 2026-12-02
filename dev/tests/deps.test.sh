@@ -14,7 +14,7 @@ run() {
   local yes=$1 tty=$2; shift 2
   rm -f "$tmp/sudo"
   bash -c '
-    source "$1/lib/i18n.sh"; source "$1/lib/gdrive.sh"; source "$1/lib/common.sh"
+    source "$1/lib/i18n.sh"; source "$1/lib/onedrive.sh"; source "$1/lib/common.sh"
     out=$2 ASSUME_YES=$3 tty=$4; shift 4
     absent=" $* "
     # pacman is there, gum is not (the plain read prompt answers from stdin).

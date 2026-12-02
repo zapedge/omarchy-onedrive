@@ -4,7 +4,7 @@ import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
-// The popup content of the Google Drive widget. It reads everything from its
+// The popup content of the OneDrive widget. It reads everything from its
 // `drive` object: Panel.qml in the bar, dev/MockDrive.qml in the dev harness
 // (mock data, no CLI, no rclone). A property or action used here must exist
 // on both.

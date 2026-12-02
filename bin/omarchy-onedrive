@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# omarchy-gdrive — Drive for Google: mount your Google Drive on Omarchy with rclone,
-# the reproducible way. Not affiliated with Google.
+# omarchy-onedrive — mount your OneDrive on Omarchy with rclone.
+# the reproducible way. Not affiliated with Microsoft.
 #
-#   omarchy-gdrive setup     guided, idempotent install (own OAuth client, systemd user unit, bookmark)
-#   omarchy-gdrive status    one screen (or --json for the bar widget)
-#   omarchy-gdrive doctor    checks everything and says what to do
-#   omarchy-gdrive remove    undoes it all; your files on Drive are never touched
+#   omarchy-onedrive setup     guided, idempotent install (own OAuth client, systemd user unit, bookmark)
+#   omarchy-onedrive status    one screen (or --json for the bar widget)
+#   omarchy-onedrive doctor    checks everything and says what to do
+#   omarchy-onedrive remove    undoes it all; your files on Drive are never touched
 #
 # Nothing here runs as root except `pacman` when rclone is missing. Tokens and
 # the client secret live only in ~/.config/rclone/rclone.conf (mode 600).
@@ -22,8 +22,8 @@ I18N_DIR="$ROOT_DIR/i18n/cli"
 # shellcheck source=../lib/i18n.sh
 source "$LIB_DIR/i18n.sh"
 # The provider module sets identity first, then the generic core uses it.
-# shellcheck source=../lib/gdrive.sh
-source "$LIB_DIR/gdrive.sh"
+# shellcheck source=../lib/onedrive.sh
+source "$LIB_DIR/onedrive.sh"
 # shellcheck source=../lib/common.sh
 source "$LIB_DIR/common.sh"
 
@@ -45,8 +45,6 @@ cmd_setup() {
       --adopt) mode=adopt ;;
       --replace) mode=replace ;;
       --client) client_only=1 ;;
-      --credentials|--credentials-file) GDRIVE_CREDENTIALS_FILE=${2/#\~/$HOME}; shift ;;
-      --shared-client) GDRIVE_ACCEPT_SHARED=1 ;;
       --remote) REMOTE=$2; shift ;;
       --mountpoint) MOUNTPOINT=${2/#\~/$HOME}; shift ;;
       --service) SERVICE=$2; shift ;;

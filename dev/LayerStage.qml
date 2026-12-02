@@ -9,7 +9,7 @@ PanelWindow {
   property Component content: null
   WlrLayershell.layer: WlrLayer.Background
   WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
-  WlrLayershell.namespace: "gusthx-gdrive-dev"
+  WlrLayershell.namespace: "zapedge-onedrive-dev"
   exclusionMode: ExclusionMode.Ignore
   anchors { left: true; bottom: true }
   implicitWidth: layerLoader.item ? layerLoader.item.width : 10

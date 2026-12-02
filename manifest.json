@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "id": "gusthx.gdrive",
-  "name": "Drive for Google",
-  "version": "0.4.0",
-  "author": "Gustavo Costa (gusthx)",
+  "id": "zapedge.onedrive",
+  "name": "OneDrive",
+  "version": "0.1.0",
+  "author": "zapedge (based on Drive for Google by gusthx)",
   "license": "MIT",
-  "description": "Your Google Drive mounted with rclone: a guided setup CLI (your own OAuth client, a systemd user unit, a doctor) and a bar widget with mount state, cache usage, Drive quota, pause/resume and logs. Not affiliated with Google.",
+  "description": "Your OneDrive mounted with rclone: a setup CLI (systemd user unit, doctor) and a bar widget with mount state, cache usage, OneDrive quota, pause/resume and logs. Not affiliated with Microsoft.",
   "kinds": [
     "bar-widget"
   ],
@@ -13,8 +13,8 @@
     "barWidget": "Panel.qml"
   },
   "barWidget": {
-    "displayName": "Drive for Google",
-    "description": "Mount state of your Google Drive; click opens the folder, right-click opens the menu",
+    "displayName": "OneDrive",
+    "description": "Mount state of your OneDrive; click opens the folder, right-click opens the menu",
     "category": "System",
     "defaultSection": "right",
     "allowMultiple": false

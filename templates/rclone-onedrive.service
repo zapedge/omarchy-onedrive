@@ -1,8 +1,8 @@
-# Managed by omarchy-gdrive. Re-run `omarchy-gdrive setup` to regenerate.
+# Managed by omarchy-onedrive. Re-run `omarchy-onedrive setup` to regenerate.
 # Remove the line above if you want to take this file over by hand.
 [Unit]
 Description=@@DISPLAY_NAME@@ (rclone mount)
-Documentation=https://github.com/gusthanks/omarchy-gdrive man:rclone(1)
+Documentation=https://github.com/gusthanks/omarchy-onedrive man:rclone(1)
 After=network-online.target
 Wants=network-online.target
 AssertPathIsDirectory=@@MOUNTPOINT@@
@@ -23,7 +23,7 @@ ExecStart=/usr/bin/rclone mount @@REMOTE@@: @@MOUNTPOINT@@ \
 ExecStop=/usr/bin/fusermount3 -uz @@MOUNTPOINT@@
 Restart=on-failure
 # The wait between failed starts grows from 10 s to 1 h instead of hammering
-# Google (and the CPU) every 10 s when the login was refused or the network is down.
+# Microsoft (and the CPU) every 10 s when the login was refused or the network is down.
 RestartSec=10
 RestartSteps=8
 RestartMaxDelaySec=1h

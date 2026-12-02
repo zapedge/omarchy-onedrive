@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the Google Drive dev harness in its OWN Quickshell instance.
+# Run the OneDrive dev harness in its OWN Quickshell instance.
 # It never touches the live Omarchy shell or the installed plugin, so the bar
 # is not reloaded or restarted while you test or take screenshots. All data
 # is MOCK (dev/MockDrive.qml): no CLI, no rclone, no account, no real files.
@@ -32,14 +32,14 @@ omarchy_shell="$OMARCHY_PATH/shell"
 export HEADLESS="${HEADLESS:-1}"
 
 # A throwaway Quickshell config: Omarchy's Commons/Ui libraries, this repo as
-# "gdrive", and the harness as shell.qml. The language file is pinned here
+# "onedrive", and the harness as shell.qml. The language file is pinned here
 # instead of reading ~/.config/omarchy/language.
-cfg="${XDG_RUNTIME_DIR:-/tmp}/gusthx-gdrive-dev"
+cfg="${XDG_RUNTIME_DIR:-/tmp}/zapedge-onedrive-dev"
 rm -rf "$cfg"
 mkdir -p "$cfg"
 ln -s "$omarchy_shell/Commons" "$cfg/Commons"
 ln -s "$omarchy_shell/Ui" "$cfg/Ui"
-ln -s "$repo" "$cfg/gdrive"
+ln -s "$repo" "$cfg/onedrive"
 cp "$repo/dev/Harness.qml" "$cfg/shell.qml"
 cp "$repo/dev/LayerStage.qml" "$repo/dev/MockDrive.qml" "$cfg/"
 lang="${LANGUAGE:-en}"; lang="${lang%%:*}"
@@ -92,12 +92,12 @@ case "${1:-preview}" in
            LANGUAGE=pt-BR "$0" panel ;;
   test)    node --test "$repo/dev/tests/"
            for t in "$repo"/dev/tests/*.test.sh; do "$t"; done
-           bash -n "$repo/bin/omarchy-gdrive" "$repo"/lib/*.sh "$repo"/dev/*.sh "$repo"/dev/tests/*.sh ;;
+           bash -n "$repo/bin/omarchy-onedrive" "$repo"/lib/*.sh "$repo"/dev/*.sh "$repo"/dev/tests/*.sh ;;
   check)
     # Compile-only: types are declared inside Components that never get created,
     # so no window opens. Needs the Wayland backend (Panel uses PanelWindow).
     files=$(cd "$repo" && ls *.qml | sed 's/\.qml$//')
-    { echo 'import QtQuick'; echo 'import Quickshell'; echo 'import "gdrive" as G'; echo 'ShellRoot {'
+    { echo 'import QtQuick'; echo 'import Quickshell'; echo 'import "onedrive" as G'; echo 'ShellRoot {'
       i=0; for f in $files; do echo "  Component { id: c$i; G.$f {} }"; i=$((i+1)); done
       echo '  Component.onCompleted: {'
       i=0; for f in $files; do echo "    console.warn(\"CHECK $f\", c$i.status === Component.Ready ? \"OK\" : c$i.errorString())"; i=$((i+1)); done

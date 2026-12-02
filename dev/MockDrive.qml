@@ -1,7 +1,7 @@
 import QtQuick
 import qs.Commons
 import qs.Commons as Commons
-import "gdrive/Model.js" as Model
+import "onedrive/Model.js" as Model
 
 // Stand-in for Panel.qml in the dev harness: the same properties and actions
 // DriveView reads, filled with MOCK data. It never runs the CLI, rclone,
@@ -12,24 +12,24 @@ Item {
   // panel | shared | error | setup | bar
   property string scenario: "panel"
 
-  // A fake home so the mount point reads "~/GoogleDrive" on any machine.
+  // A fake home so the mount point reads "~/OneDrive" on any machine.
   readonly property string home: "/home/user"
 
   readonly property var scenarios: ({
     panel: {
-      status: { state: "mounted", mounted: true, responsive: true, ownClient: true, mountpoint: "/home/user/GoogleDrive",
+      status: { state: "mounted", mounted: true, responsive: true, ownClient: true, mountpoint: "/home/user/OneDrive",
                 cacheBytes: 3.4 * 1073741824, cacheMax: "15G", cacheMaxBytes: 15 * 1073741824, pendingUploads: 3, lastError: "" },
       quota: { used: 41.7 * 1073741824, total: 100 * 1073741824, free: 58.3 * 1073741824 }
     },
     shared: {
-      status: { state: "mounted", mounted: true, responsive: true, ownClient: false, mountpoint: "/home/user/GoogleDrive",
+      status: { state: "mounted", mounted: true, responsive: true, ownClient: false, mountpoint: "/home/user/OneDrive",
                 cacheBytes: 812 * 1048576, cacheMax: "15G", cacheMaxBytes: 15 * 1073741824, pendingUploads: 0, lastError: "" },
       quota: { used: 9.2 * 1073741824, total: 15 * 1073741824, free: 5.8 * 1073741824 }
     },
     error: {
-      status: { state: "error", mounted: false, ownClient: true, authExpired: true, mountpoint: "/home/user/GoogleDrive",
+      status: { state: "error", mounted: false, ownClient: true, authExpired: true, mountpoint: "/home/user/OneDrive",
                 cacheBytes: 1.1 * 1073741824, cacheMax: "15G", cacheMaxBytes: 15 * 1073741824, pendingUploads: 0,
-                lastError: "Failed to create file system for \"gdrive:\": couldn't find root directory ID: oauth2: \"invalid_grant\" \"Token has been expired or revoked.\"" },
+                lastError: "Failed to create file system for \"onedrive:\": couldn't find root directory ID: oauth2: \"invalid_grant\" \"Token has been expired or revoked.\"" },
       quota: null
     },
     setup: {
@@ -71,7 +71,7 @@ Item {
 
   Commons.Translations {
     id: tr
-    directory: Qt.resolvedUrl("gdrive/i18n")
+    directory: Qt.resolvedUrl("onedrive/i18n")
   }
 
   function t(key) { return tr.t(key) }

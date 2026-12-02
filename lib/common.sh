@@ -1,23 +1,23 @@
 # shellcheck shell=bash
-# lib/common.sh — provider-agnostic half of omarchy-gdrive.
+# lib/common.sh — provider-agnostic half of omarchy-onedrive.
 #
 # Everything in this file only knows about "an rclone remote, mounted at a
 # directory by a user systemd service, with a VFS cache". Nothing here is
-# Google-specific: the provider module (lib/gdrive.sh) fills in the hooks
+# Microsoft-specific: the provider module (lib/onedrive.sh) fills in the hooks
 # listed under PROVIDER HOOKS so the same core can become omarchy-cloud-drive.
 
 # ---------------------------------------------------------------------------
 # Identity and defaults (a provider module may override before sourcing this)
 # ---------------------------------------------------------------------------
-: "${CLI_NAME:=omarchy-gdrive}"
-: "${CLI_VERSION:=0.4.0}"
-: "${PROVIDER_ID:=gdrive}"
-: "${DISPLAY_NAME:=Google Drive}"
-: "${BACKEND_TYPE:=drive}"
-: "${DEFAULT_REMOTE:=gdrive}"
-: "${DEFAULT_MOUNTPOINT:=$HOME/GoogleDrive}"
-: "${DEFAULT_SERVICE:=rclone-gdrive}"
-: "${REPO_URL:=https://github.com/gusthanks/omarchy-gdrive}"
+: "${CLI_NAME:=omarchy-onedrive}"
+: "${CLI_VERSION:=0.1.0}"
+: "${PROVIDER_ID:=onedrive}"
+: "${DISPLAY_NAME:=OneDrive}"
+: "${BACKEND_TYPE:=onedrive}"
+: "${DEFAULT_REMOTE:=onedrive}"
+: "${DEFAULT_MOUNTPOINT:=$HOME/OneDrive}"
+: "${DEFAULT_SERVICE:=rclone-onedrive}"
+: "${REPO_URL:=https://github.com/gusthanks/omarchy-onedrive}"
 
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
@@ -27,7 +27,7 @@ SYSTEMD_USER_DIR="$CONFIG_HOME/systemd/user"
 RCLONE_CONF="${RCLONE_CONFIG:-$CONFIG_HOME/rclone/rclone.conf}"
 GTK_BOOKMARKS="$CONFIG_HOME/gtk-3.0/bookmarks"
 MANAGED_MARKER="Managed by $CLI_NAME"
-# Written when Google refuses the login; while it exists the mount does not even try
+# Written when Microsoft refuses the login; while it exists the mount does not even try
 # to start (see auth-guard). Deleted by reconnect, or ignored once rclone.conf is newer.
 # One per service, named after it: <service>.login-refused in the state dir.
 LOCAL_BIN="$HOME/.local/bin"
@@ -148,7 +148,7 @@ size_to_bytes() {
 }
 
 # ---------------------------------------------------------------------------
-# State file (~/.config/omarchy-gdrive/config)
+# State file (~/.config/omarchy-onedrive/config)
 # ---------------------------------------------------------------------------
 load_state() {
   if [[ -f $STATE_FILE ]]; then
@@ -243,7 +243,7 @@ remote_token_ok() {
   out=$(timeout 45 rclone lsjson "$REMOTE:" --max-depth 1 --contimeout 10s --timeout 30s --low-level-retries 3 --retries 2 2>&1 >/dev/null)
   local rc=$?
   # rclone's error lines never contain the token; keep a one-line reason for doctor.
-  REMOTE_TOKEN_ERROR=$(grep -vE 'shared Google Drive client_id|^\s*[]},]*\s*$' <<<"$out" | grep -E 'ERROR|CRITICAL|Failed|rateLimit|invalid_grant|token' | tail -n 1 | sed -E 's/^[0-9/ :]+ (ERROR|CRITICAL|NOTICE) ?:? ?//' | redact_secrets | cut -c1-160)
+  REMOTE_TOKEN_ERROR=$(grep -vE 'shared OneDrive client_id|^\s*[]},]*\s*$' <<<"$out" | grep -E 'ERROR|CRITICAL|Failed|rateLimit|invalid_grant|token' | tail -n 1 | sed -E 's/^[0-9/ :]+ (ERROR|CRITICAL|NOTICE) ?:? ?//' | redact_secrets | cut -c1-160)
   REMOTE_TOKEN_KIND=ok
   if (( rc != 0 )); then
     if grep -qiE 'rateLimitExceeded|userRateLimitExceeded|quotaExceeded|429' <<<"$out"; then REMOTE_TOKEN_KIND=throttled
@@ -325,7 +325,7 @@ install_backoff_dropin() {
 
 # Login guard. A refused login never fixes itself, so retrying (even with the
 # backoff) only burns CPU and battery. ExecStopPost runs `auth-guard`: when the
-# run that just ended was refused by Google, it writes the flag file and stops the
+# run that just ended was refused by Microsoft, it writes the flag file and stops the
 # unit, which cancels the pending restart. ExecCondition then skips every start
 # (boot included) while the flag exists and rclone.conf is not newer than it, so
 # a `rclone config reconnect` made by hand also counts. ExecStartPost deletes the
@@ -342,7 +342,7 @@ guard_unit_lines() {
   flag=$(unit_home_path "$(login_flag)"); conf=$(unit_home_path "$RCLONE_CONF"); cli=$(unit_home_path "${SELF:-$LOCAL_BIN/$CLI_NAME}")
   printf '%s
 ' \
-    "# Google refused the login: stay off until reconnect (no retry loop, no CPU)." \
+    "# Microsoft refused the login: stay off until reconnect (no retry loop, no CPU)." \
     "ExecCondition=/bin/sh -c 'test ! -e \"\$\$1\" || test \"\$\$2\" -nt \"\$\$1\"' _ $flag $conf" \
     "ExecStartPost=-/usr/bin/rm -f $flag" \
     "ExecStopPost=-$cli auth-guard %N"
@@ -457,7 +457,7 @@ bookmark_remove() {
 }
 
 # ---------------------------------------------------------------------------
-# CLI symlink into ~/.local/bin (so `omarchy-gdrive` works after `omarchy plugin add`)
+# CLI symlink into ~/.local/bin (so `omarchy-onedrive` works after `omarchy plugin add`)
 # ---------------------------------------------------------------------------
 link_cli() {
   local target=$1 link="$LOCAL_BIN/$CLI_NAME"
@@ -547,7 +547,7 @@ cmd_status() {
   [[ $unit_ok == true ]] || managed=""
   state=$(summary_state "$active" "$mounted" "$remote_ok" "$unit_ok" "$sub")
   [[ $state == mounted && $responsive != true ]] && state=error
-  # Google refused the login: say so, so the widget can offer a reconnect.
+  # Microsoft refused the login: say so, so the widget can offer a reconnect.
   local auth_expired=false
   [[ $state == error ]] && is_auth_error "$last_err" && auth_expired=true
   # The guard stopped the unit after a refused login: off on purpose, waiting for reconnect.
@@ -615,7 +615,7 @@ cmd_stop() {
 
 cmd_restart() { cmd_stop && cmd_start; }
 
-# Sign in to Google again (the browser opens once), then bring the mount back.
+# Sign in to Microsoft again (the browser opens once), then bring the mount back.
 # This is the whole fix when the token was refused (invalid_grant).
 cmd_reconnect() {
   have rclone || die "$(t doctor.noRclone)"
@@ -639,7 +639,7 @@ cmd_reconnect() {
 }
 
 # auth-guard <unit-name> — run by systemd as ExecStopPost, never by hand.
-# If the run that just ended died because Google refused the login, write the
+# If the run that just ended died because Microsoft refused the login, write the
 # flag and stop the unit (cancels the queued restart). Any other failure (no
 # network, a hiccup) is left to the normal restart with backoff.
 cmd_auth_guard() {

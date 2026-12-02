@@ -6,15 +6,15 @@ import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
-// Drive for Google: the bar widget (not affiliated with Google). All state comes from the bundled CLI
-// (`bin/omarchy-gdrive status --json`); this file only draws it and forwards
+// OneDrive: the bar widget (not affiliated with Microsoft). All state comes from the bundled CLI
+// (`bin/omarchy-onedrive status --json`); this file only draws it and forwards
 // actions; the popup content is DriveView.qml. Secrets never pass through
 // here: the CLI reads rclone's config itself and the JSON it prints carries
 // no token, id or secret (the last error line is scrubbed too).
 Panel {
   id: root
-  moduleName: "gusthx.gdrive"
-  ipcTarget: "gusthx.gdrive"
+  moduleName: "zapedge.onedrive"
+  ipcTarget: "zapedge.onedrive"
   manageIpc: false
 
   Commons.Translations {
@@ -29,7 +29,7 @@ Panel {
 
   // ---- Paths ----
   readonly property string home: Quickshell.env("HOME")
-  readonly property string cliPath: String(Qt.resolvedUrl("bin/omarchy-gdrive")).replace(/^file:\/\//, "")
+  readonly property string cliPath: String(Qt.resolvedUrl("bin/omarchy-onedrive")).replace(/^file:\/\//, "")
 
   // ---- Live state ----
   property var st: Model.emptyStatus()
@@ -93,7 +93,7 @@ Panel {
     else Quickshell.execDetached(["bash", "-lc", cmd])
   }
 
-  function openLogs() { root.close(); runInTerminal("logs", "org.omarchy.gdrive-logs") }
+  function openLogs() { root.close(); runInTerminal("logs", "org.omarchy.onedrive-logs") }
   function openDoctor() {
     root.close()
     var cmd = "omarchy-launch-floating-terminal-with-presentation bash " + Model.shellQuote(root.cliPath) + " doctor"
@@ -173,7 +173,7 @@ Panel {
   onMountedishChanged: if (mountedish && opened) refreshQuota(true)
 
   ShellIpc {
-    target: "gusthx.gdrive"
+    target: "zapedge.onedrive"
 
     function open() { root.open() }
     function close() { root.close() }

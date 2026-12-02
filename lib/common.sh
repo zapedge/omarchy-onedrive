@@ -10,7 +10,7 @@
 # Identity and defaults (a provider module may override before sourcing this)
 # ---------------------------------------------------------------------------
 : "${CLI_NAME:=omarchy-onedrive}"
-: "${CLI_VERSION:=0.1.0}"
+: "${CLI_VERSION:=0.1.1}"
 : "${PROVIDER_ID:=onedrive}"
 : "${DISPLAY_NAME:=OneDrive}"
 : "${BACKEND_TYPE:=onedrive}"

@@ -25,7 +25,7 @@
   "status.remote": "Remote    %1 — %2",
   "status.cache": "Cache     %1 of %2 · %3 pending upload(s)",
   "status.lastError": "Last error: %1",
-  "creds.own": "your own OAuth client",
+  "creds.own": "rclone's built-in Microsoft client (fine for OneDrive)",
   "creds.shared": "rclone's shared client (retired during 2026)",
   "start.ok": "Mounted at %1",
   "start.timeout": "The service started but nothing is mounted yet. Last log lines:",

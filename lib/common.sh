@@ -17,7 +17,7 @@
 : "${DEFAULT_REMOTE:=onedrive}"
 : "${DEFAULT_MOUNTPOINT:=$HOME/OneDrive}"
 : "${DEFAULT_SERVICE:=rclone-onedrive}"
-: "${REPO_URL:=https://github.com/gusthanks/omarchy-onedrive}"
+: "${REPO_URL:=https://github.com/zapedge/omarchy-onedrive}"
 
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"

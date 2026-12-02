@@ -14,7 +14,7 @@ DEFAULT_REMOTE="onedrive"
 DEFAULT_MOUNTPOINT="$HOME/OneDrive"
 DEFAULT_SERVICE="rclone-onedrive"
 
-: "${REPO_URL:=https://github.com/gusthanks/omarchy-gdrive}"
+: "${REPO_URL:=https://github.com/zapedge/omarchy-onedrive}"
 ONEDRIVE_API_PROBE_URL="https://graph.microsoft.com/v1.0/"
 
 provider_network_ok() {

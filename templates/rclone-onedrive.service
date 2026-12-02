@@ -2,7 +2,7 @@
 # Remove the line above if you want to take this file over by hand.
 [Unit]
 Description=@@DISPLAY_NAME@@ (rclone mount)
-Documentation=https://github.com/gusthanks/omarchy-onedrive man:rclone(1)
+Documentation=https://github.com/zapedge/omarchy-onedrive man:rclone(1)
 After=network-online.target
 Wants=network-online.target
 AssertPathIsDirectory=@@MOUNTPOINT@@

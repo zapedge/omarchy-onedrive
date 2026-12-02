@@ -2,7 +2,7 @@
 
 ## Never work on the live plugin
 
-The copy installed at `~/.config/omarchy/plugins/zapedge.onedrive/` is the one the user's Omarchy
+The copy installed at `~/.config/omarchy/plugins/zapedge.omarchy-onedrive/` is the one the user's Omarchy
 shell is running. Saving a file there hot-reloads the plugin in the user's bar, and
 `omarchy restart shell` restarts the whole bar. Doing that over and over while developing
 is disruptive.
@@ -10,7 +10,7 @@ is disruptive.
 - **Edit only this repository** (the working copy in `~/Work/`).
 - **Do not** edit, copy into, or `git` anything under `~/.config/omarchy/plugins/`.
 - **Do not** run `omarchy restart shell`, `omarchy refresh shell`, `omarchy theme set`,
-  or IPC calls (`omarchy-shell zapedge.onedrive ...`) to test a change.
+  or IPC calls (`omarchy-shell zapedge.omarchy-onedrive ...`) to test a change.
 - **Do not** take screenshots of the user's desktop (`grim`) to check your work.
 
 ## Test and capture in isolation

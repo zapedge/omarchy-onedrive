@@ -1,6 +1,6 @@
 .pragma library
 
-// Pure helpers for the zapedge.onedrive bar widget. No Qt types in here so the
+// Pure helpers for the zapedge.omarchy-onedrive bar widget. No Qt types in here so the
 // file can be unit-tested with plain node (see Model.test.js).
 
 var STATES = ["mounted", "starting", "stopped", "error", "unconfigured", "unknown"]

@@ -1,4 +1,4 @@
-# OneDrive for Omarchy
+# omarchy-onedrive
 
 Your Microsoft OneDrive on [Omarchy](https://omarchy.org): an `rclone` mount at `~/OneDrive`
 that survives reboots, a `doctor` that tells you what is wrong, and a bar widget to watch it.
@@ -39,7 +39,7 @@ Not affiliated with Microsoft. OneDrive is a trademark of Microsoft Corporation.
 
 ```bash
 omarchy plugin add https://github.com/zapedge/omarchy-onedrive.git --enable
-~/.config/omarchy/plugins/zapedge.onedrive/bin/omarchy-onedrive setup
+~/.config/omarchy/plugins/zapedge.omarchy-onedrive/bin/omarchy-onedrive setup
 ```
 
 `setup` links the CLI into `~/.local/bin`, so from then on it is just `omarchy-onedrive …`.
@@ -71,7 +71,7 @@ See [AGENTS.md](AGENTS.md). In short: `dev/run.sh test`, `dev/run.sh check`,
 
 ```bash
 omarchy-onedrive remove        # stops the mount, removes unit, bookmark, CLI link (asks about remote and cache)
-omarchy plugin remove zapedge.onedrive
+omarchy plugin remove zapedge.omarchy-onedrive
 ```
 
 Files on OneDrive are never touched.

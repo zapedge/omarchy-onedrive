@@ -13,8 +13,8 @@ import "Model.js" as Model
 // no token, id or secret (the last error line is scrubbed too).
 Panel {
   id: root
-  moduleName: "zapedge.onedrive"
-  ipcTarget: "zapedge.onedrive"
+  moduleName: "zapedge.omarchy-onedrive"
+  ipcTarget: "zapedge.omarchy-onedrive"
   manageIpc: false
 
   Commons.Translations {
@@ -173,7 +173,7 @@ Panel {
   onMountedishChanged: if (mountedish && opened) refreshQuota(true)
 
   ShellIpc {
-    target: "zapedge.onedrive"
+    target: "zapedge.omarchy-onedrive"
 
     function open() { root.open() }
     function close() { root.close() }

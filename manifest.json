@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "zapedge.onedrive",
-  "name": "OneDrive",
-  "version": "0.1.1",
+  "id": "zapedge.omarchy-onedrive",
+  "name": "omarchy-onedrive",
+  "version": "0.2.0",
   "author": "zapedge (based on Drive for Google by gusthx)",
   "license": "MIT",
   "description": "Your OneDrive mounted with rclone: a setup CLI (systemd user unit, doctor) and a bar widget with mount state, cache usage, OneDrive quota, pause/resume and logs. Not affiliated with Microsoft.",
@@ -13,7 +13,7 @@
     "barWidget": "Panel.qml"
   },
   "barWidget": {
-    "displayName": "OneDrive",
+    "displayName": "omarchy-onedrive",
     "description": "Mount state of your OneDrive; click opens the folder, right-click opens the menu",
     "category": "System",
     "defaultSection": "right",
